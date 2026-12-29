@@ -1,0 +1,36 @@
+,dtype,missing,distinct,role,rationale
+order_id,object,0,60000,Audit only,Check order uniqueness before removing the identifier
+customer_id,object,0,58006,Split only,Keep every occurrence of a customer in the same split
+age,int64,0,53,Exclude,Avoid demographic profiling
+account_age_days,int64,0,2500,Exclude,Unverified snapshot timing and additional account lookup
+customer_segment,object,0,5,Exclude,Opaque precomputed segment with unknown inputs
+country,object,0,8,Exclude,Avoid geographic proxies for misconduct
+platform,object,0,3,Exclude,Channel-specific proxy that could drift between deployments
+device_type,object,0,5,Exclude,Device details are not needed for claim review
+payment_method,object,0,6,Exclude,Limit sensitive transaction details in the form
+product_category,object,0,12,Use,Available from the order and describes merchandise
+avg_order_value_usd,float64,0,29917,Exclude,Historical aggregation has no cutoff date
+refund_amount_requested_usd,float64,0,29116,Use,Known at filing and transformed with log1p
+is_high_value_item,int64,0,2,Exclude,Undocumented price threshold and limited incremental information
+discount_used,int64,0,2,Use,Recorded at checkout
+order_date,object,0,701,Audit only,Start of the verified order-to-return interval
+return_date,object,0,751,Audit only,End of interval assumed to represent filing
+days_to_return,int64,0,55,Use,Calendar days since order and not since delivery
+return_reason,object,0,12,Use,Buyer-reported context available at filing
+total_orders_lifetime,int64,0,120,Exclude,Unclear historical cutoff
+total_returns_lifetime,int64,0,102,Exclude,Could include events after filing
+return_rate_pct,float64,0,707,Exclude,Derived from lifetime fields with unknown time boundaries
+item_returned_opened,int64,0,2,Exclude,Inspection can occur after prediction
+return_packaging_intact,int64,0,2,Exclude,Needs package inspection
+photo_evidence_provided,int64,0,2,Use,Presence of evidence at filing and no image content
+tracking_number_valid,int64,0,2,Exclude,Verification can be unavailable at filing
+shipping_carrier,object,0,5,Exclude,Carrier identity may reflect regional logistics
+address_change_before_delivery,int64,0,2,Use,Pre-delivery event already available to the merchant
+refund_to_different_account,int64,0,2,Exclude,Payment routing may be decided later
+multiple_accounts_flag,int64,0,2,Exclude,Opaque external risk signal with no provenance
+customer_support_contacts,int64,0,7,Exclude,Unclear whether count includes later investigation
+previous_dispute_count,int64,0,6,Use,Count of prior disputes known at filing
+wishlist_to_cart_time_hrs,float64,0,720,Exclude,Browsing telemetry unavailable to a typical returns clerk
+review_left_after_return,int64,0,2,Exclude,Post-outcome leakage
+abuse_type,object,0,4,Target,One of four synthetic classes
+abuse_label,int64,0,4,Exclude,Numeric duplicate of the target

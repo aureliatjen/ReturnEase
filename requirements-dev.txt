@@ -1,0 +1,5 @@
+-r backend/requirements.txt
+-r frontend/requirements.txt
+matplotlib>=3.10,<3.11
+jupyterlab>=4.3,<5
+playwright>=1.50,<2

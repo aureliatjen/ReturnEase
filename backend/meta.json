@@ -1,0 +1,53 @@
+{
+  "categories": {
+    "product_category": [
+      "Beauty",
+      "Books",
+      "Clothing",
+      "Electronics",
+      "Furniture",
+      "Grocery",
+      "Home & Kitchen",
+      "Jewelry",
+      "Shoes",
+      "Sports",
+      "Tools",
+      "Toys"
+    ],
+    "return_reason": [
+      "Accidental Order",
+      "Arrived Late",
+      "Changed Mind",
+      "Defective/Broken",
+      "Found Better Price",
+      "Gift Duplicate",
+      "Item Not Received",
+      "Not As Described",
+      "Quality Issue",
+      "Too Large",
+      "Too Small",
+      "Wrong Item Sent"
+    ]
+  },
+  "labels": [
+    "Fraudulent Return",
+    "Legitimate",
+    "Policy Abuser",
+    "Wardrobing"
+  ],
+  "model": "XGB-v2",
+  "ranges": {
+    "refund_amount_requested_usd": [
+      12.12,
+      836.68
+    ],
+    "days_to_return": [
+      1.0,
+      55.0
+    ],
+    "previous_dispute_count": [
+      0.0,
+      5.0
+    ]
+  }
+}

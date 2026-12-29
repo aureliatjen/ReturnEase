@@ -1,0 +1,35 @@
+{
+  "request": {
+    "product_category": "Electronics",
+    "return_reason": "Defective/Broken",
+    "refund_amount_requested_usd": 348.27,
+    "days_to_return": 4,
+    "previous_dispute_count": 3,
+    "photo_evidence_provided": 1,
+    "discount_used": 0,
+    "address_change_before_delivery": 0
+  },
+  "response": {
+    "predicted_class": "Fraudulent Return",
+    "scores": {
+      "Fraudulent Return": 0.9993906021118164,
+      "Legitimate": 0.0002693194546736777,
+      "Policy Abuser": 0.0001761022867867723,
+      "Wardrobing": 0.00016401376342400908
+    },
+    "base": 0.09333180260114204,
+    "shap": {
+      "days_to_return": 0.49363760743472085,
+      "refund_amount_requested_usd": 0.2927573567324922,
+      "previous_dispute_count": 0.11719406354012182,
+      "photo_evidence_provided": 0.015399452389434977,
+      "address_change_before_delivery": -0.011363719150737476,
+      "return_reason": -0.0025456342868134616,
+      "product_category": 0.000957897931334628,
+      "discount_used": 2.1774920120757694e-05
+    },
+    "model": "XGB-v2",
+    "outside_sample_range": false,
+    "unusual_fields": []
+  }
+}

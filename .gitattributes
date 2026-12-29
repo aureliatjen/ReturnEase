@@ -1,0 +1,3 @@
+*.pdf binary
+backend/encoder/** -text
+data/returns.csv -text

@@ -1,0 +1,5 @@
+abuse_type,train,validation,test
+Legitimate,25236,8412,8412
+Policy Abuser,4315,1438,1439
+Fraudulent Return,3667,1223,1222
+Wardrobing,2782,927,927

@@ -1,0 +1,322 @@
+[
+  {
+    "refund_amount_requested_usd":77.77,
+    "days_to_return":25,
+    "previous_dispute_count":1,
+    "photo_evidence_provided":0,
+    "discount_used":0,
+    "address_change_before_delivery":0,
+    "product_category":"Clothing",
+    "return_reason":"Defective\/Broken"
+  },
+  {
+    "refund_amount_requested_usd":217.43,
+    "days_to_return":17,
+    "previous_dispute_count":1,
+    "photo_evidence_provided":1,
+    "discount_used":0,
+    "address_change_before_delivery":0,
+    "product_category":"Shoes",
+    "return_reason":"Quality Issue"
+  },
+  {
+    "refund_amount_requested_usd":88.34,
+    "days_to_return":25,
+    "previous_dispute_count":0,
+    "photo_evidence_provided":0,
+    "discount_used":0,
+    "address_change_before_delivery":0,
+    "product_category":"Beauty",
+    "return_reason":"Item Not Received"
+  },
+  {
+    "refund_amount_requested_usd":243.01,
+    "days_to_return":12,
+    "previous_dispute_count":1,
+    "photo_evidence_provided":1,
+    "discount_used":0,
+    "address_change_before_delivery":0,
+    "product_category":"Furniture",
+    "return_reason":"Not As Described"
+  },
+  {
+    "refund_amount_requested_usd":193.11,
+    "days_to_return":8,
+    "previous_dispute_count":0,
+    "photo_evidence_provided":1,
+    "discount_used":0,
+    "address_change_before_delivery":0,
+    "product_category":"Clothing",
+    "return_reason":"Too Large"
+  },
+  {
+    "refund_amount_requested_usd":180.62,
+    "days_to_return":10,
+    "previous_dispute_count":5,
+    "photo_evidence_provided":0,
+    "discount_used":1,
+    "address_change_before_delivery":0,
+    "product_category":"Home & Kitchen",
+    "return_reason":"Changed Mind"
+  },
+  {
+    "refund_amount_requested_usd":98.64,
+    "days_to_return":22,
+    "previous_dispute_count":1,
+    "photo_evidence_provided":0,
+    "discount_used":0,
+    "address_change_before_delivery":0,
+    "product_category":"Toys",
+    "return_reason":"Defective\/Broken"
+  },
+  {
+    "refund_amount_requested_usd":200.1,
+    "days_to_return":4,
+    "previous_dispute_count":0,
+    "photo_evidence_provided":0,
+    "discount_used":0,
+    "address_change_before_delivery":0,
+    "product_category":"Clothing",
+    "return_reason":"Too Large"
+  },
+  {
+    "refund_amount_requested_usd":236.81,
+    "days_to_return":12,
+    "previous_dispute_count":0,
+    "photo_evidence_provided":0,
+    "discount_used":0,
+    "address_change_before_delivery":0,
+    "product_category":"Books",
+    "return_reason":"Too Large"
+  },
+  {
+    "refund_amount_requested_usd":110.99,
+    "days_to_return":21,
+    "previous_dispute_count":1,
+    "photo_evidence_provided":1,
+    "discount_used":0,
+    "address_change_before_delivery":0,
+    "product_category":"Home & Kitchen",
+    "return_reason":"Quality Issue"
+  },
+  {
+    "refund_amount_requested_usd":87.36,
+    "days_to_return":25,
+    "previous_dispute_count":1,
+    "photo_evidence_provided":1,
+    "discount_used":0,
+    "address_change_before_delivery":0,
+    "product_category":"Home & Kitchen",
+    "return_reason":"Found Better Price"
+  },
+  {
+    "refund_amount_requested_usd":96.81,
+    "days_to_return":11,
+    "previous_dispute_count":0,
+    "photo_evidence_provided":1,
+    "discount_used":0,
+    "address_change_before_delivery":0,
+    "product_category":"Beauty",
+    "return_reason":"Too Small"
+  },
+  {
+    "refund_amount_requested_usd":159.58,
+    "days_to_return":13,
+    "previous_dispute_count":0,
+    "photo_evidence_provided":0,
+    "discount_used":0,
+    "address_change_before_delivery":0,
+    "product_category":"Tools",
+    "return_reason":"Quality Issue"
+  },
+  {
+    "refund_amount_requested_usd":220.52,
+    "days_to_return":14,
+    "previous_dispute_count":0,
+    "photo_evidence_provided":1,
+    "discount_used":0,
+    "address_change_before_delivery":0,
+    "product_category":"Clothing",
+    "return_reason":"Wrong Item Sent"
+  },
+  {
+    "refund_amount_requested_usd":255.26,
+    "days_to_return":26,
+    "previous_dispute_count":1,
+    "photo_evidence_provided":1,
+    "discount_used":0,
+    "address_change_before_delivery":1,
+    "product_category":"Books",
+    "return_reason":"Too Large"
+  },
+  {
+    "refund_amount_requested_usd":169.79,
+    "days_to_return":1,
+    "previous_dispute_count":2,
+    "photo_evidence_provided":0,
+    "discount_used":1,
+    "address_change_before_delivery":1,
+    "product_category":"Electronics",
+    "return_reason":"Not As Described"
+  },
+  {
+    "refund_amount_requested_usd":121.92,
+    "days_to_return":7,
+    "previous_dispute_count":0,
+    "photo_evidence_provided":0,
+    "discount_used":0,
+    "address_change_before_delivery":1,
+    "product_category":"Toys",
+    "return_reason":"Item Not Received"
+  },
+  {
+    "refund_amount_requested_usd":746.37,
+    "days_to_return":4,
+    "previous_dispute_count":5,
+    "photo_evidence_provided":1,
+    "discount_used":0,
+    "address_change_before_delivery":0,
+    "product_category":"Electronics",
+    "return_reason":"Wrong Item Sent"
+  },
+  {
+    "refund_amount_requested_usd":219.4,
+    "days_to_return":39,
+    "previous_dispute_count":5,
+    "photo_evidence_provided":1,
+    "discount_used":0,
+    "address_change_before_delivery":0,
+    "product_category":"Sports",
+    "return_reason":"Not As Described"
+  },
+  {
+    "refund_amount_requested_usd":161.88,
+    "days_to_return":12,
+    "previous_dispute_count":1,
+    "photo_evidence_provided":0,
+    "discount_used":0,
+    "address_change_before_delivery":0,
+    "product_category":"Shoes",
+    "return_reason":"Too Small"
+  },
+  {
+    "refund_amount_requested_usd":141.09,
+    "days_to_return":7,
+    "previous_dispute_count":1,
+    "photo_evidence_provided":0,
+    "discount_used":0,
+    "address_change_before_delivery":0,
+    "product_category":"Books",
+    "return_reason":"Wrong Item Sent"
+  },
+  {
+    "refund_amount_requested_usd":98.4,
+    "days_to_return":13,
+    "previous_dispute_count":2,
+    "photo_evidence_provided":0,
+    "discount_used":0,
+    "address_change_before_delivery":0,
+    "product_category":"Clothing",
+    "return_reason":"Changed Mind"
+  },
+  {
+    "refund_amount_requested_usd":209.75,
+    "days_to_return":26,
+    "previous_dispute_count":1,
+    "photo_evidence_provided":0,
+    "discount_used":0,
+    "address_change_before_delivery":0,
+    "product_category":"Sports",
+    "return_reason":"Not As Described"
+  },
+  {
+    "refund_amount_requested_usd":239.62,
+    "days_to_return":2,
+    "previous_dispute_count":0,
+    "photo_evidence_provided":0,
+    "discount_used":0,
+    "address_change_before_delivery":0,
+    "product_category":"Jewelry",
+    "return_reason":"Found Better Price"
+  },
+  {
+    "refund_amount_requested_usd":16.22,
+    "days_to_return":10,
+    "previous_dispute_count":0,
+    "photo_evidence_provided":1,
+    "discount_used":0,
+    "address_change_before_delivery":0,
+    "product_category":"Shoes",
+    "return_reason":"Defective\/Broken"
+  },
+  {
+    "refund_amount_requested_usd":234.73,
+    "days_to_return":1,
+    "previous_dispute_count":3,
+    "photo_evidence_provided":1,
+    "discount_used":0,
+    "address_change_before_delivery":1,
+    "product_category":"Clothing",
+    "return_reason":"Arrived Late"
+  },
+  {
+    "refund_amount_requested_usd":52.76,
+    "days_to_return":21,
+    "previous_dispute_count":1,
+    "photo_evidence_provided":0,
+    "discount_used":0,
+    "address_change_before_delivery":0,
+    "product_category":"Electronics",
+    "return_reason":"Wrong Item Sent"
+  },
+  {
+    "refund_amount_requested_usd":97.92,
+    "days_to_return":17,
+    "previous_dispute_count":0,
+    "photo_evidence_provided":1,
+    "discount_used":0,
+    "address_change_before_delivery":0,
+    "product_category":"Books",
+    "return_reason":"Arrived Late"
+  },
+  {
+    "refund_amount_requested_usd":193.42,
+    "days_to_return":24,
+    "previous_dispute_count":3,
+    "photo_evidence_provided":0,
+    "discount_used":0,
+    "address_change_before_delivery":0,
+    "product_category":"Electronics",
+    "return_reason":"Arrived Late"
+  },
+  {
+    "refund_amount_requested_usd":232.41,
+    "days_to_return":14,
+    "previous_dispute_count":1,
+    "photo_evidence_provided":0,
+    "discount_used":0,
+    "address_change_before_delivery":0,
+    "product_category":"Jewelry",
+    "return_reason":"Not As Described"
+  },
+  {
+    "refund_amount_requested_usd":64.02,
+    "days_to_return":18,
+    "previous_dispute_count":0,
+    "photo_evidence_provided":0,
+    "discount_used":0,
+    "address_change_before_delivery":0,
+    "product_category":"Grocery",
+    "return_reason":"Accidental Order"
+  },
+  {
+    "refund_amount_requested_usd":475.52,
+    "days_to_return":45,
+    "previous_dispute_count":3,
+    "photo_evidence_provided":0,
+    "discount_used":0,
+    "address_change_before_delivery":1,
+    "product_category":"Clothing",
+    "return_reason":"Changed Mind"
+  }
+]

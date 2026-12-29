@@ -1,0 +1,4 @@
+feature,low,high,count,pct,Fraudulent Return,Legitimate,Policy Abuser,Wardrobing
+refund_amount_requested_usd,-124.63750000000002,432.8225,2080,5.777777777777778,1799,0,0,281
+days_to_return,-21.0,51.0,389,1.0805555555555557,0,0,0,389
+previous_dispute_count,-1.5,2.5,5383,14.95277777777778,1864,0,2156,1363

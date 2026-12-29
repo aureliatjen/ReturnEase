@@ -1,0 +1,5 @@
+abuse_type,refund_amount_requested_usd,days_to_return,previous_dispute_count
+Fraudulent Return,427.73,3.0,3.0
+Legitimate,140.45999999999998,15.0,0.0
+Policy Abuser,105.46,16.0,2.0
+Wardrobing,263.94500000000005,40.0,2.0

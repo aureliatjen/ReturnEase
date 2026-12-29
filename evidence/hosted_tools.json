@@ -1,0 +1,166 @@
+{
+  "policy": {
+    "tools": [
+      "policy_search",
+      "hosted_answer"
+    ],
+    "planner": "gemini-3.1-flash-lite",
+    "answer": "For items covered by the Money Back Guarantee that are faulty on arrival or do not match the listing, the seller is responsible for the return shipping costs.",
+    "engine": "gemini-3.1-flash-lite",
+    "citations": [
+      {
+        "code": "G4",
+        "url": "https://www.ebay.com/help/policies/ebay/ebay?id=4210",
+        "section": "Return postage",
+        "file": "G.md",
+        "source": "Money Back Guarantee",
+        "summary": "When an item covered by the guarantee does not match its listing or is faulty on arrival, the seller pays for sending the item back.",
+        "cosine": 0.74854,
+        "relevance": 0.57744
+      }
+    ],
+    "draft": "",
+    "retrieved_codes": [
+      "G4",
+      "G6",
+      "G2"
+    ],
+    "citation_status": "codes_in_retrieval"
+  },
+  "score": {
+    "tools": [
+      "predict_api"
+    ],
+    "planner": "gemini-3.1-flash-lite",
+    "answer": "See the score and its contributing factors. Verify the evidence before acting.",
+    "engine": "gemini-3.1-flash-lite",
+    "citations": [],
+    "draft": "",
+    "prediction": {
+      "predicted_class": "Fraudulent Return",
+      "scores": {
+        "Fraudulent Return": 0.9993906021118164,
+        "Legitimate": 0.0002693194546736777,
+        "Policy Abuser": 0.0001761022867867723,
+        "Wardrobing": 0.00016401376342400908
+      },
+      "base": 0.09333180260114204,
+      "shap": {
+        "days_to_return": 0.49363760743472085,
+        "refund_amount_requested_usd": 0.2927573567324922,
+        "previous_dispute_count": 0.11719406354012182,
+        "photo_evidence_provided": 0.015399452389434977,
+        "address_change_before_delivery": -0.011363719150737476,
+        "return_reason": -0.0025456342868134616,
+        "product_category": 0.000957897931334628,
+        "discount_used": 2.1774920120757694e-05
+      },
+      "model": "XGB-v2",
+      "outside_sample_range": false,
+      "unusual_fields": []
+    },
+    "internal_action": "Verify the order, delivery evidence and item identity with a reviewer. Preserve any covered return rights and deadlines during review. A risk score cannot override a covered defect.",
+    "human_review": true
+  },
+  "case": {
+    "tools": [
+      "predict_api",
+      "policy_search",
+      "hosted_answer",
+      "review_template",
+      "create_case"
+    ],
+    "planner": "gemini-3.1-flash-lite",
+    "answer": "Local evidence summary (generated guidance filtered).\nFraudulent Return scored 99.9% on the synthetic-data model. This score cannot establish intent.\nLargest SHAP contributions in percentage points: Days to return +49.36 pp, Refund amount +29.28 pp, Previous disputes +11.72 pp.\nCheck coverage and whether the listing disclosed the reported fault or discrepancy. [G2]\nCheck when the request opened and the response deadline. [S1]",
+    "engine": "gemini-3.1-flash-lite",
+    "citations": [
+      {
+        "url": "https://www.ebay.com/help/policies/ebay/ebay?id=4210",
+        "file": "G.md",
+        "code": "G2",
+        "source": "Money Back Guarantee",
+        "section": "Wrong or faulty goods",
+        "summary": "A covered purchase that arrived broken, defective, damaged, wrong or materially different from the description can be returned for a refund even under a no-returns listing, provided the fault was not clearly disclosed.",
+        "cosine": 0.79758,
+        "relevance": 0.66495
+      },
+      {
+        "source": "Money Back Guarantee",
+        "code": "G4",
+        "url": "https://www.ebay.com/help/policies/ebay/ebay?id=4210",
+        "section": "Return postage",
+        "file": "G.md",
+        "summary": "When an item covered by the guarantee does not match its listing or is faulty on arrival, the seller pays for sending the item back.",
+        "cosine": 0.71575,
+        "relevance": 0.5344
+      },
+      {
+        "section": "Response period",
+        "file": "S.md",
+        "url": "https://www.ebay.com/help/selling/getting-paid/returns-refunds-buyers?id=4115",
+        "source": "How to handle a return request as a seller",
+        "code": "S1",
+        "summary": "A seller should respond to an opened return request and try to resolve it within three business days. After that period either party can seek eBay intervention if unresolved.",
+        "cosine": 0.82266,
+        "relevance": 0.59993
+      },
+      {
+        "file": "S.md",
+        "url": "https://www.ebay.com/help/selling/getting-paid/returns-refunds-buyers?id=4115",
+        "source": "How to handle a return request as a seller",
+        "section": "Inspection and refund deadline after the seller receives a returned item",
+        "code": "S2",
+        "summary": "After the return reaches the seller, the seller has two business days to check it and refund or seek help from eBay.",
+        "cosine": 0.79677,
+        "relevance": 0.62477
+      },
+      {
+        "code": "S6",
+        "section": "Inspection on return",
+        "file": "S.md",
+        "url": "https://www.ebay.com/help/selling/getting-paid/returns-refunds-buyers?id=4115",
+        "source": "How to handle a return request as a seller",
+        "summary": "If the returned unit is altered or damaged, verify eligibility for a reduction and record any actual loss in value. Check the return screen before acting.",
+        "cosine": 0.7502,
+        "relevance": 0.54251
+      }
+    ],
+    "draft": "I'm sorry to hear about the issue with your item. We need to review the order details and applicable return terms before confirming the next step.",
+    "prediction": {
+      "predicted_class": "Fraudulent Return",
+      "scores": {
+        "Fraudulent Return": 0.9993906021118164,
+        "Legitimate": 0.0002693194546736777,
+        "Policy Abuser": 0.0001761022867867723,
+        "Wardrobing": 0.00016401376342400908
+      },
+      "base": 0.09333180260114204,
+      "shap": {
+        "days_to_return": 0.49363760743472085,
+        "refund_amount_requested_usd": 0.2927573567324922,
+        "previous_dispute_count": 0.11719406354012182,
+        "photo_evidence_provided": 0.015399452389434977,
+        "address_change_before_delivery": -0.011363719150737476,
+        "return_reason": -0.0025456342868134616,
+        "product_category": 0.000957897931334628,
+        "discount_used": 2.1774920120757694e-05
+      },
+      "model": "XGB-v2",
+      "outside_sample_range": false,
+      "unusual_fields": []
+    },
+    "internal_action": "Verify the order, delivery evidence and item identity with a reviewer. Preserve any covered return rights and deadlines during review. A risk score cannot override a covered defect.",
+    "human_review": true,
+    "retrieved_codes": [
+      "G2",
+      "S6",
+      "G4",
+      "S2",
+      "S1",
+      "S5"
+    ],
+    "citation_status": "codes_in_retrieval",
+    "draft_source": "review-v1",
+    "ticket_id": "RF-B21458575A9A"
+  }
+}

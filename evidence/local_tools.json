@@ -1,0 +1,112 @@
+{
+  "policy": {
+    "tools": [
+      "policy_search",
+      "local_extract"
+    ],
+    "planner": "Local rules",
+    "answer": "When an item covered by the guarantee does not match its listing or is faulty on arrival, the seller pays for sending the item back.",
+    "engine": "Local extract",
+    "citations": [
+      {
+        "code": "G4",
+        "source": "Money Back Guarantee",
+        "section": "Return postage",
+        "url": "https://www.ebay.com/help/policies/ebay/ebay?id=4210",
+        "file": "G.md",
+        "summary": "When an item covered by the guarantee does not match its listing or is faulty on arrival, the seller pays for sending the item back.",
+        "cosine": 0.74854,
+        "relevance": 0.57744
+      }
+    ],
+    "draft": "",
+    "policy_version": "policy-v2"
+  },
+  "score": {
+    "tools": [
+      "predict_api"
+    ],
+    "planner": "Local rules",
+    "answer": "See the score and its contributing factors. Verify the evidence before acting.",
+    "engine": "Local rules",
+    "citations": [],
+    "draft": "",
+    "prediction": {
+      "predicted_class": "Fraudulent Return",
+      "scores": {
+        "Fraudulent Return": 0.9993906021118164,
+        "Legitimate": 0.0002693194546736777,
+        "Policy Abuser": 0.0001761022867867723,
+        "Wardrobing": 0.00016401376342400908
+      },
+      "base": 0.09333180260114204,
+      "shap": {
+        "days_to_return": 0.49363760743472085,
+        "refund_amount_requested_usd": 0.2927573567324922,
+        "previous_dispute_count": 0.11719406354012182,
+        "photo_evidence_provided": 0.015399452389434977,
+        "address_change_before_delivery": -0.011363719150737476,
+        "return_reason": -0.0025456342868134616,
+        "product_category": 0.000957897931334628,
+        "discount_used": 2.1774920120757694e-05
+      },
+      "model": "XGB-v2",
+      "outside_sample_range": false,
+      "unusual_fields": []
+    },
+    "internal_action": "Verify the order, delivery evidence and item identity with a reviewer. Preserve any covered return rights and deadlines during review. A risk score cannot override a covered defect.",
+    "human_review": true
+  },
+  "case": {
+    "tools": [
+      "predict_api",
+      "policy_search",
+      "local_extract",
+      "review_template",
+      "create_case"
+    ],
+    "planner": "Local rules",
+    "answer": "A covered purchase that arrived broken, defective, damaged, wrong or materially different from the description can be returned for a refund even under a no-returns listing, provided the fault was not clearly disclosed.",
+    "engine": "Local extract",
+    "citations": [
+      {
+        "code": "G2",
+        "source": "Money Back Guarantee",
+        "url": "https://www.ebay.com/help/policies/ebay/ebay?id=4210",
+        "file": "G.md",
+        "section": "Wrong or faulty goods",
+        "summary": "A covered purchase that arrived broken, defective, damaged, wrong or materially different from the description can be returned for a refund even under a no-returns listing, provided the fault was not clearly disclosed.",
+        "cosine": 0.79758,
+        "relevance": 0.66495
+      }
+    ],
+    "draft": "I'm sorry to hear about the issue with your item. We need to review the order details and applicable return terms before confirming the next step.",
+    "prediction": {
+      "predicted_class": "Fraudulent Return",
+      "scores": {
+        "Fraudulent Return": 0.9993906021118164,
+        "Legitimate": 0.0002693194546736777,
+        "Policy Abuser": 0.0001761022867867723,
+        "Wardrobing": 0.00016401376342400908
+      },
+      "base": 0.09333180260114204,
+      "shap": {
+        "days_to_return": 0.49363760743472085,
+        "refund_amount_requested_usd": 0.2927573567324922,
+        "previous_dispute_count": 0.11719406354012182,
+        "photo_evidence_provided": 0.015399452389434977,
+        "address_change_before_delivery": -0.011363719150737476,
+        "return_reason": -0.0025456342868134616,
+        "product_category": 0.000957897931334628,
+        "discount_used": 2.1774920120757694e-05
+      },
+      "model": "XGB-v2",
+      "outside_sample_range": false,
+      "unusual_fields": []
+    },
+    "internal_action": "Verify the order, delivery evidence and item identity with a reviewer. Preserve any covered return rights and deadlines during review. A risk score cannot override a covered defect.",
+    "human_review": true,
+    "draft_source": "review-v1",
+    "ticket_id": "RF-D90D086CA6C3"
+  }
+}

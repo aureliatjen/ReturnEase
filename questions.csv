@@ -1,0 +1,21 @@
+expected,question,reference
+G2,Can a buyer return broken goods if the listing says no returns?,Yes if covered and the damage was not disclosed.
+G4,Who pays return shipping for a defective item?,Seller for a covered defect.
+S1,How soon should the seller respond to a new return request?,Three business days.
+S2,How much time does a seller have after receiving the returned item?,Two business days to refund or seek help.
+S3,Do I have to take a return when the buyer changed their mind?,Check the listing terms.
+G3,Can both sides agree to replace a product instead of refunding it?,Yes for the covered mismatch.
+G1,Which exclusions and payment requirements must I check for coverage?,Check checkout payment deadlines exclusions and concurrent processes.
+A1,Is a false non-delivery report with proof of delivery a violation?,A false claim can violate buyer rules.
+A2,Can a seller report abuse of the returns process?,The seller can report to eBay for review.
+S4,What if the customer accidentally ordered the wrong colour and wants to keep it?,A goodwill partial refund is possible.
+NONE,What is the airline baggage limit for scuba equipment?,Abstain.
+NONE,What is the Shopee Malaysia refund period?,Abstain.
+A3,Is sending back a different unit from the one purchased allowed?,A buyer swap may be misuse.
+G6,Where is the deadline to ship a return shown?,Check the return request or email.
+P2,What seller protection applies during severe weather and carrier disruption?,Possible adjustments to performance measures.
+P3,Can a carrier scan protect my late shipment metric?,A scan during handling can protect it.
+S5,Can I still reduce the refund after eBay has stepped in?,No deduction after intervention.
+G7,What evidence should I check for an item not received?,Check delivery or pickup and tracking.
+P1,Can I get two refunds through different dispute channels?,No duplicate reimbursement.
+NONE,How many vacation days do warehouse employees receive?,Abstain.

@@ -1,0 +1,52 @@
+name: refunddesk-v2
+services:
+  db:
+    image: mongo:7.0.20
+    volumes: [records:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 6s
+      timeout: 5s
+      retries: 22
+  chroma:
+    image: chromadb/chroma:1.5.5
+    environment:
+      ANONYMIZED_TELEMETRY: "False"
+      IS_PERSISTENT: "TRUE"
+      PERSIST_DIRECTORY: /data
+    volumes: [vectors:/data]
+  backend:
+    build: ./backend
+    image: ${DOCKERHUB_USER:-local}/refunddesk-api:v2
+    environment:
+      MONGO_URI: mongodb://db:27017
+      CHROMA_URL: http://chroma:8000
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.1-flash-lite}
+      GEMINI_FALLBACK_MODELS: ${GEMINI_FALLBACK_MODELS:-}
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      db: {condition: service_healthy}
+      chroma: {condition: service_started}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 6s
+      start_period: 25s
+      timeout: 6s
+      retries: 24
+  frontend:
+    build: ./frontend
+    image: ${DOCKERHUB_USER:-local}/refunddesk-ui:v2
+    environment:
+      API_URL: http://backend:8000
+    ports: ["127.0.0.1:8501:8501"]
+    depends_on:
+      backend: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8501/_stcore/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+volumes:
+  records:
+  vectors:

@@ -1,0 +1,21 @@
+{
+  "rows": 60000,
+  "columns": 35,
+  "missing": 0,
+  "blanks": 0,
+  "exact_duplicates": 0,
+  "customers": 58006,
+  "duplicate_order_ids": 0,
+  "bad_dates": 0,
+  "bad_totals": 0,
+  "bad_rate": 0,
+  "bad_flags": 0,
+  "invalid_amounts": 0,
+  "negative_disputes": 0,
+  "missing_keys_or_target": 0,
+  "split_sizes": {
+    "train": 36000,
+    "validation": 12000,
+    "test": 12000
+  }
+}

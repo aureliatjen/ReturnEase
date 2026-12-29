@@ -1,0 +1,4 @@
+Services {'mongo': 'ok', 'chroma_passages': 23, 'gemini_configured': False}
+PASS prediction, SHAP sum, validation and range flag
+PASS policy, score-only, combined assessment and explicit save control
+PASS MongoDB insert, read, status and PDF RF-E5A600C26A15 2890 bytes
