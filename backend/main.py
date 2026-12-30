@@ -13,6 +13,7 @@ from pymongo.errors import PyMongoError
 from .scoring import assess,meta
 from .retrieval import Search
 from . import agent as tools
+from .haystack_workflow import run_agent, run_policy
 from .case_pdf import render
 from .draft_controls import present_ticket, DRAFT_VERSION
 
@@ -72,7 +73,7 @@ def home():
 @app.get('/health')
 def health():
     client.admin.command('ping')
-    return {'mongo':'ok','chroma_passages':search.count(),'gemini_configured':tools.configured(),'draft_guard':DRAFT_VERSION}
+    return {'workflow':'Haystack','mongo':'ok','chroma_passages':search.count(),'gemini_configured':tools.configured(),'draft_guard':DRAFT_VERSION}
 
 @app.get('/meta')
 def metadata():
@@ -86,12 +87,12 @@ def predict(c:Claim):
 @app.post('/retrieve',tags=['Policies'])
 def retrieve(q:Question):
     """Return three ranked passages from the persistent Chroma collection."""
-    return search.query(q.question)
+    return run_policy(search, q.question)
 
 @app.post('/ask',tags=['Policies'])
 def ask(q:Question):
     """Hosted grounded answer, or clearly labelled local extract when unconfigured."""
-    return tools.resolve(q.question,search.query(q.question),live(q.mode))
+    return run_policy(search, q.question, live=live(q.mode))
 
 def save_ticket(req,result):
     ticket='RF-'+uuid.uuid4().hex[:12].upper()
@@ -104,34 +105,7 @@ def agent(req:Request):
     """Choose tools for a new request. A database write requires save=true and a validated claim."""
     if req.save and not req.claim:
         raise HTTPException(422,'Provide claim details before creating a case.')
-    hosted=live(req.mode)
-    plan,query,planner=tools.plan(req,hosted)
-    result=dict(tools=[],planner=planner,answer='Please provide the missing claim details or clarify your question.',
-                engine=planner,citations=[],draft='')
-    if not plan:
-        return result
-    # Both the score and policy evidence are required before a ticket write.
-    docs=[]
-    for tool in plan:
-        if tool=='predict_api':
-            result['prediction']=tools.prediction_tool(req.claim)
-            result['internal_action']=tools.route(result['prediction'],req.claim)
-            result['human_review']=True
-            result['answer']='See the score and its contributing factors. Verify the evidence before acting.'
-        elif tool=='policy_search':
-            docs=tools.retrieve(search,query,req.claim if 'predict_api' in plan else None)
-        else:
-            continue
-        result['tools'].append(tool)
-    if docs:
-        result.update(tools.resolve(req.question,docs,hosted,req.claim if 'prediction' in result else None,result.get('prediction')))
-        result['tools'].append('hosted_answer' if hosted else 'local_extract')
-    if result.get('draft'):
-        result['tools'].append('review_template')
-    if 'create_case' in plan and req.save:
-        result['tools'].append('create_case')
-        result['ticket_id']=save_ticket(req,result)
-    return result
+    return run_agent(req, live(req.mode), search, save_ticket)
 
 @app.get('/advisories',tags=['Cases'])
 def advisories():

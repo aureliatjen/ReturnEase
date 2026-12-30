@@ -155,6 +155,20 @@ request. `previous_dispute_count` counts earlier disputes for the buyer.
 
 Retrieval combines MiniLM cosine similarity with TF-IDF text similarity.
 
+### Haystack workflow
+
+ReturnEase uses Haystack 2.31.1 inside FastAPI. The policy pipeline connects
+MiniLM, Chroma and TF-IDF retrieval to an answer component that checks source IDs.
+The agent uses a custom adapter for the Gemini JSON planner in `backend/agent.py`.
+Haystack executes `predict_api`, `policy_search` and, with explicit permission,
+`create_case`. See [the workflow](backend/haystack_workflow.py).
+A score alone uses no LLM. Local mode routes tools with rules and returns extracts.
+
+After starting the source build, run `python check_haystack.py` to check 28 local
+questions without saving a case. Add `--live` for one Gemini investigation and
+eight held-out policy questions. Live tests use API quota. Each run writes a
+new CSV. Review its answers against the cited policies for accuracy and omissions.
+
 ### API reference
 
 | Endpoint                          | Purpose                                |

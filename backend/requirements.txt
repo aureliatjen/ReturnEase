@@ -14,3 +14,4 @@ uvicorn==0.52.1
 python-dotenv>=1.1,<2
 reportlab==4.4.10
 pypdf==6.21.4
+haystack-ai==2.31.1
