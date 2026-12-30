@@ -1,4 +1,4 @@
-name: refunddesk-v2
+name: returnease
 services:
   db:
     image: mongo:7.0.20
