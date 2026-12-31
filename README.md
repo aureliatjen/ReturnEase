@@ -7,6 +7,28 @@ eBay.com policy summaries and save a case for human review. This SWE402
 project uses synthetic claims in USD. A model score cannot establish intent.
 The app cannot issue refunds, send messages or change eBay orders.
 
+## Project Files
+
+| File or Directory | Description |
+|---|---|
+| `ReturnEase.ipynb` | Data preparation, exploratory data analysis and model development with saved outputs. |
+| `frontend/` | Streamlit frontend source code. |
+| `backend/` | FastAPI backend, trained model, RAG pipeline and Haystack agent. |
+| `frontend/Dockerfile` | Dockerfile for building the frontend image. |
+| `backend/Dockerfile` | Dockerfile for building the backend image. |
+| `compose.yaml` | Docker Compose configuration for building and running the application from source. |
+| `release/compose.yaml` | Docker Compose configuration for running the published Docker Hub images. |
+| `release/DockerHub-links.txt` | Links to the frontend and backend Docker Hub repositories. |
+| `.env.example` | Template for environment variables and API configuration. |
+| `data/` | Dataset used for model development. |
+| `results/` | Model evaluation and retrieval evaluation results. |
+| `tests/` | Automated application tests. |
+
+## Docker Hub Repositories
+
+- [Frontend Image](https://hub.docker.com/r/aureliatjen/refunddesk-ui)
+- [Backend Image](https://hub.docker.com/r/aureliatjen/refunddesk-api)
+
 ## Run the application
 
 Docker runs the web application with its own Python environment and a
